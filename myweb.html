@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aditya Bandagar | Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 40px 0;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            margin: 20px auto;
+            width: 70%;
+            border-radius: 15px;
+        }
+
+        input, textarea {
+            width: 80%;
+            padding: 8px;
+            margin: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #25D366;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="profile.jpg" class="profile-img">
+    <h1>Aditya Bandagar</h1>
+    <p>Computer Science Student</p>
+    <p><strong>College:</strong> Your College Name</p>
+</header>
+
+<div class="card">
+    <h2>About Me</h2>
+    <p>
+        Hi! 👋 I'm Aditya, a Computer Science student who loves coding and building websites.
+        I'm passionate about technology and always improving my programming skills.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Skills</h2>
+    <p>C Programming | Java | HTML | CSS | Web Design</p>
+</div>
+
+<div class="card">
+    <h2>Contact Me on WhatsApp 📱</h2>
+
+    <form onsubmit="sendWhatsApp(); return false;">
+        <input type="text" id="name" placeholder="Your Name" required><br>
+        <textarea id="message" placeholder="Your Message" rows="4" required></textarea><br>
+        <button type="submit">Send Message</button>
+    </form>
+
+</div>
+
+<footer>
+    <p>© 2026 Aditya Bandagar | All Rights Reserved</p>
+</footer>
+
+<script>
+function sendWhatsApp() {
+
+    var name = document.getElementById("name").value;
+    var message = document.getElementById("message").value;
+
+    var phoneNumber = "8080787377"; // 🔴 Replace with your real WhatsApp number (91 + number)
+
+    var fullMessage = "Hello Aditya,%0a%0a"
+                    + "Name: " + name + "%0a"
+                    + "Message: " + message;
+
+    var url = "https://wa.me/" + phoneNumber + "?text=" + fullMessage;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
+<script>
+function sendWhatsApp() {
+
+    var name = document.getElementById("name").value;
+    var message = document.getElementById("message").value;
+
+    var phoneNumber = "8080787377"; // 🔴 Replace with your real number
+
+    var fullMessage =
+        "Hello Aditya\n\n" +
+        "Name: " + name + "\n" +
+        "Message: " + message;
+
+    var url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(fullMessage);
+
+    window.open(url, "_blank");
+}
+</script>
